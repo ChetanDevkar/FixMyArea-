@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Issues — FixMyArea</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="home.html" class="brand"><span class="brand-mark">FX</span> FixMyArea</a>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="explore.html">Explore Issues</a>
+      <a href="report.html">Report Issue</a>
+      <a href="my-reports.html">My Reports</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <div class="notif-wrap">
+        <button class="notif-toggle" aria-label="Notifications">
+          🔔
+          <span class="notif-dot" style="display:none;"></span>
+        </button>
+        <div class="notif-panel">
+          <div class="notif-panel-head">
+            <span>Notifications</span>
+            <button class="notif-clear">Mark all read</button>
+          </div>
+          <div class="notif-list"></div>
+        </div>
+      </div>
+      <div class="auth-wrap"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-kicker" style="font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight :600;font-size:14.72px;text-transform:none ;color:white">Explore Issues Page</div>
+      <h1>Every issue, out in the open.</h1>
+      <p style="max-width:60ch;">Search, filter, and sort through everything reported so far — and add your voice by upvoting what matters most.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px;">
+    <div class="container">
+      <div class="filter-bar">
+        <input type="text" id="search-input" placeholder="Search issues by title or area…">
+        <select id="filter-category">
+          <option value="">All categories</option>
+          <option value="roads">Roads &amp; Potholes</option>
+          <option value="garbage">Garbage &amp; Waste</option>
+          <option value="electricity">Electricity</option>
+          <option value="water">Water Leakage</option>
+          <option value="safety">Public Safety</option>
+        </select>
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="Reported">Reported</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+        <select id="sort-by">
+          <option value="latest">Sort: Latest</option>
+          <option value="urgent">Sort: Most urgent</option>
+        </select>
+        <div class="view-toggle">
+          <button type="button" id="view-grid" class="active" aria-label="Grid view">▦</button>
+          <button type="button" id="view-list" aria-label="List view">☰</button>
+        </div>
+      </div>
+
+      <p class="hint" id="result-count" style="margin-bottom:16px;"></p>
+      <div class="issue-grid" id="issue-results"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> FixMyArea.</span>
+    <a href="report.html">Don't see your issue? Report it</a>
+  </div>
+</footer>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/api-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/explore.js"></script>
+</body>
+</html>

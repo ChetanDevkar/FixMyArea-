@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact & Feedback — FixMyArea</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="home.html" class="brand"><span class="brand-mark">FX</span> FixMyArea</a>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="explore.html">Explore Issues</a>
+      <a href="report.html">Report Issue</a>
+      <a href="my-reports.html">My Reports</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <div class="notif-wrap">
+        <button class="notif-toggle" aria-label="Notifications">
+          🔔
+          <span class="notif-dot" style="display:none;"></span>
+        </button>
+        <div class="notif-panel">
+          <div class="notif-panel-head">
+            <span>Notifications</span>
+            <button class="notif-clear">Mark all read</button>
+          </div>
+          <div class="notif-list"></div>
+        </div>
+      </div>
+      <div class="auth-wrap"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container text-center">
+      <div class="section-kicker" style="justify-content:center; display:flex;">Contact &amp; Feedback</div>
+      <h1>Help us make FixMyArea better.</h1>
+      <p style="max-width:52ch; margin:0 auto;">Spotted a bug, have a feature idea, or just want to say hello? Tell us below.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px;">
+    <div class="container two-col">
+      <form class="form-card" id="feedback-form" style="max-width:100%;">
+        <div class="field">
+          <label for="fb-type">What's this about?</label>
+          <select id="fb-type">
+            <option value="feedback">General feedback</option>
+            <option value="feature">Feature suggestion</option>
+            <option value="bug">Bug report</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fb-name">Your name</label>
+          <input type="text" id="fb-name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="fb-email">Email</label>
+          <input type="email" id="fb-email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="fb-message">Message</label>
+          <textarea id="fb-message" placeholder="What's on your mind?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+      </form>
+
+      <aside>
+        <div class="form-card" style="padding:24px; margin-bottom:20px;">
+          <h3 style="font-size:1rem;">Reach us directly</h3>
+         <!-- <p class="hint">hello@fixmyarea.org</p> -->
+          <p class="hint">chetandevkar.engg@gmail.com</p>
+        </div>
+        <div class="form-card" style="padding:24px;">
+          <h3 style="font-size:1rem;">Before you write in</h3>
+          <p class="hint">Reporting a civic issue itself? Head to the <a href="report.html" style="text-decoration:underline;">Report Issue</a> page instead — this form is only for feedback about the FixMyArea platform.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> FixMyArea.</span>
+    <a href="home.html">← Back home</a>
+  </div>
+</footer>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/api-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.getElementById('feedback-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  showToast("Thanks — your message has been sent.");
+  e.target.reset();
+});
+</script>
+</body>
+</html>

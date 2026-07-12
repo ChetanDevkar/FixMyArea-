@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue Details — FixMyArea</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="home.html" class="brand"><span class="brand-mark">FX</span> FixMyArea</a>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="explore.html">Explore Issues</a>
+      <a href="report.html">Report Issue</a>
+      <a href="my-reports.html">My Reports</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <div class="notif-wrap">
+        <button class="notif-toggle" aria-label="Notifications">
+          🔔
+          <span class="notif-dot" style="display:none;"></span>
+        </button>
+        <div class="notif-panel">
+          <div class="notif-panel-head">
+            <span>Notifications</span>
+            <button class="notif-clear">Mark all read</button>
+          </div>
+          <div class="notif-list"></div>
+        </div>
+      </div>
+      <div class="auth-wrap"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="section" id="issue-content" style="padding-top:36px;">
+    <!-- filled by JS -->
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> FixMyArea.</span>
+    <a href="explore.html">← Back to all issues</a>
+  </div>
+</footer>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/api-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const root = document.getElementById('issue-content');
+
+  let issue = null;
+  let loadError = null;
+  if(id){
+    try{
+      issue = await DB.getIssue(id);
+    } catch(err){
+      loadError = err.message;
+    }
+  }
+
+  if(!issue){
+    root.innerHTML = loadError
+      ? `<div class="container"><div class="empty-state">
+          <div class="glyph">⚠️</div>
+          <p><strong>Couldn't load this issue.</strong><br>${loadError}</p>
+          <a href="explore.html" class="btn btn-primary btn-sm">Back to Explore</a>
+        </div></div>`
+      : `<div class="container"><div class="empty-state">
+          <div class="glyph">🚫</div>
+          <p>This issue couldn't be found. It may have been removed.</p>
+          <p class="hint mono" style="margin-top:8px;">Looked up id: ${id || '(none in URL)'}</p>
+          <a href="explore.html" class="btn btn-primary btn-sm">Back to Explore</a>
+        </div></div>`;
+    return;
+  }
+
+  const [comments, allIssues, currentUser, hasVoted] = await Promise.all([
+    DB.getComments(issue.id),
+    DB.getIssues(),
+    DB.getCurrentUser(),
+    DB.hasVoted(issue.id)
+  ]);
+  const related = allIssues.filter(i => i.id !== issue.id && i.area === issue.area).slice(0,3);
+
+  let currentProfile = null;
+  let isAdmin = false;
+  if(currentUser){
+    currentProfile = await DB.getProfile(currentUser.id);
+    isAdmin = currentProfile && (currentProfile.role === 'admin' || currentProfile.role === 'moderator');
+  }
+  const isOwner = currentUser && issue.reporter_id === currentUser.id;
+  const canChangeStatus = isAdmin || (isOwner && issue.status === 'Reported');
+
+  const stages = ['Reported', 'In Progress', 'Resolved'];
+
+  function timelineHTML(status){
+    const idx2 = stages.indexOf(status);
+    return stages.map((s, idx) => {
+      const cls = idx < idx2 ? 'done' : idx === idx2 ? 'current' : '';
+      const date = idx === 0 ? formatDate(issue.date_spotted) : (idx <= idx2 ? 'Updated' : 'Pending');
+      return `<div class="tl-item ${cls}">
+        <div class="tl-dot-col"><span class="tl-dot"></span>${idx < stages.length-1 ? '<span class="tl-line"></span>' : ''}</div>
+        <div class="tl-content"><div class="tl-title">${s}</div><div class="tl-date">${date}</div></div>
+      </div>`;
+    }).join('');
+  }
+
+  function relatedHTML(){
+    if(!related.length) return `<p class="hint">No other reports nearby yet.</p>`;
+    return related.map(i => `
+      <a href="issue-details.html?id=${i.id || i._id || ""}" style="display:flex; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid var(--line);">
+        <span>${DB.categoryIcon(i.category)} ${i.title}</span>
+        <span class="badge ${statusBadgeClass(i.status)}">${i.status}</span>
+      </a>`).join('');
+  }
+
+  function commentsHTML(list){
+    if(!list.length) return `<p class="hint">No comments yet — be the first to add context.</p>`;
+    return list.map(c => `
+      <div style="padding:12px 0; border-bottom:1px solid var(--line);">
+        <div style="display:flex; justify-content:space-between;">
+          <strong style="font-family:var(--font-display); font-size:.9rem;">${c.author_name}</strong>
+          <span class="hint mono">${timeAgo(c.created_at)}</span>
+        </div>
+        <p style="margin:4px 0 0;">${c.text}</p>
+      </div>`).join('');
+  }
+
+  const adminBoxHTML = canChangeStatus ? `
+    <div class="admin-demo">
+      <span class="tag-label">${isAdmin ? 'Admin controls' : 'Your report'}</span>
+      <p class="hint" style="margin-bottom:12px;">${isAdmin ? 'Update the status — the reporter is notified automatically.' : 'You can edit this while it\'s still Reported.'}</p>
+      <div class="admin-demo-row">
+        <select id="admin-status-select">
+          <option value="Reported" ${issue.status==='Reported' ? 'selected' : ''}>Reported</option>
+          <option value="In Progress" ${issue.status==='In Progress' ? 'selected' : ''}>In Progress</option>
+          <option value="Resolved" ${issue.status==='Resolved' ? 'selected' : ''}>Resolved</option>
+        </select>
+        <button class="btn btn-dark btn-sm" id="admin-status-btn">Update status</button>
+      </div>
+    </div>` : '';
+
+  const adminDeleteHTML = isAdmin ? `
+    <div class="admin-demo" style="margin-top:${canChangeStatus ? '12px' : '20px'}; border-color:var(--clay);">
+      <span class="tag-label" style="color:var(--clay-deep);">Moderation</span>
+      <p class="hint" style="margin-bottom:12px;">Spam or fake report? Remove it permanently — this can't be undone.</p>
+      <button class="btn btn-ghost btn-sm" id="admin-delete-btn" style="color:var(--clay-deep); border-color:var(--clay);">Delete this report</button>
+    </div>` : '';
+
+  root.innerHTML = `
+    <div class="container">
+      <a href="explore.html" class="hint" style="display:inline-block; margin-bottom:18px;">← Back to all issues</a>
+      <div class="two-col">
+        <div>
+          <div class="issue-thumb" style="height:260px; border-radius:var(--radius-lg); font-size:4rem; margin-bottom:20px; overflow:hidden;">
+            <span class="sev ${severityClass(issue.severity)}">${issue.severity}</span>
+            ${issue.image_url ? `<img src="${issue.image_url}" alt="" style="width:100%; height:100%; object-fit:cover;">` : DB.categoryIcon(issue.category)}
+          </div>
+          <span class="issue-cat">${DB.categoryLabel(issue.category)}</span>
+          <h1 style="margin-top:6px;">${issue.title}</h1>
+          <p class="hint mono">📍 ${issue.area} · Reported ${formatDate(issue.date_spotted)} by ${issue.reporter_name}</p>
+          <p style="font-size:1.02rem; margin-top:14px;">${issue.description}</p>
+
+          <div style="display:flex; align-items:center; gap:14px; margin:22px 0; flex-wrap:wrap;">
+            <span class="badge ${statusBadgeClass(issue.status)}">${issue.status}</span>
+            <button class="btn btn-ghost btn-sm" id="share-btn">Share</button>
+          </div>
+
+          <div class="form-card" style="padding:24px; margin:0 0 30px;">
+            <h3 style="font-size:1.05rem;">Status timeline</h3>
+            <div class="timeline" id="timeline-wrap">${timelineHTML(issue.status)}</div>
+            ${adminBoxHTML}
+            ${adminDeleteHTML}
+          </div>
+
+          <div class="form-card" style="padding:24px; margin:0;">
+            <h3 style="font-size:1.05rem;">Comments</h3>
+            <div id="comments-list">${commentsHTML(comments)}</div>
+            <form id="comment-form" style="margin-top:16px; display:flex; gap:10px;">
+              <input type="text" id="comment-text" placeholder="${currentUser ? 'Add a comment or update…' : 'Log in to comment'}" ${currentUser ? '' : 'disabled'} style="flex:1; border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--bg); color:var(--ink);">
+              <button class="btn btn-dark btn-sm" type="submit" ${currentUser ? '' : 'disabled'}>Post</button>
+            </form>
+          </div>
+        </div>
+
+        <aside>
+          <div class="form-card" style="padding:22px; margin-bottom:20px;">
+            <h3 style="font-size:1rem;">Related nearby issues</h3>
+            <div id="related-issues">${relatedHTML()}</div>
+          </div>
+          <div class="form-card" style="padding:22px;">
+            <h3 style="font-size:1rem;">See something similar?</h3>
+            <p class="hint">Help build the public record — every additional report increases visibility.</p>
+            <a href="report.html" class="btn btn-primary btn-block btn-sm">Report an Issue</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  `;
+
+  const statusBtn = document.getElementById('admin-status-btn');
+  if(statusBtn){
+    statusBtn.addEventListener('click', async () => {
+      const select = document.getElementById('admin-status-select');
+      const newStatus = select.value;
+      if(newStatus === issue.status){
+        showToast('Status is already ' + newStatus);
+        return;
+      }
+      try{
+        const updated = await DB.updateIssue(issue.id, { status: newStatus });
+        issue.status = updated.status;
+        document.getElementById('timeline-wrap').innerHTML = timelineHTML(issue.status);
+        const statusBadge = document.querySelector('.two-col .badge');
+        if(statusBadge){
+          statusBadge.className = `badge ${statusBadgeClass(issue.status)}`;
+          statusBadge.textContent = issue.status;
+        }
+        if(typeof Notifs !== 'undefined') Notifs.updateDot();
+        showToast(newStatus === 'Resolved' ? 'Marked Resolved — reporter notified 🎉' : `Status updated to ${newStatus}`);
+      } catch(err){
+        showToast(err.message || 'Could not update status.');
+      }
+    });
+  }
+
+  const deleteBtn = document.getElementById('admin-delete-btn');
+  if(deleteBtn){
+    deleteBtn.addEventListener('click', async () => {
+      if(!confirm(`Permanently delete "${issue.title}"? This cannot be undone.`)) return;
+      deleteBtn.disabled = true;
+      deleteBtn.textContent = 'Deleting…';
+      try{
+        await DB.deleteIssue(issue.id);
+        showToast('Report deleted.');
+        setTimeout(() => location.href = 'explore.html', 600);
+      } catch(err){
+        showToast(err.message || 'Could not delete this report.');
+        deleteBtn.disabled = false;
+        deleteBtn.textContent = 'Delete this report';
+      }
+    });
+  }
+
+ 
+
+  document.getElementById('share-btn').addEventListener('click', () => {
+    navigator.clipboard?.writeText(location.href);
+    showToast('Link copied to clipboard');
+  });
+
+  document.getElementById('comment-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = document.getElementById('comment-text');
+    if(!input.value.trim()) return;
+    try{
+      await DB.addComment(issue.id, input.value.trim());
+      const updated = await DB.getComments(issue.id);
+      document.getElementById('comments-list').innerHTML = commentsHTML(updated);
+      input.value = '';
+      showToast('Comment posted');
+    } catch(err){
+      showToast(err.message || 'Please log in to comment.');
+    }
+  });
+});
+</script>
+</body>
+</html>
+

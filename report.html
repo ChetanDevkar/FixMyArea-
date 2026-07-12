@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report an Issue — FixMyArea</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="home.html" class="brand"><span class="brand-mark">FX</span> FixMyArea</a>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="explore.html">Explore Issues</a>
+      <a href="report.html">Report Issue</a>
+      <a href="my-reports.html">My Reports</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <div class="notif-wrap">
+        <button class="notif-toggle" aria-label="Notifications">
+          🔔
+          <span class="notif-dot" style="display:none;"></span>
+        </button>
+        <div class="notif-panel">
+          <div class="notif-panel-head">
+            <span>Notifications</span>
+            <button class="notif-clear">Mark all read</button>
+          </div>
+          <div class="notif-list"></div>
+        </div>
+      </div>
+      <div class="auth-wrap"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container text-center">
+      <div class="section-kicker" style="justify-content:center; display:flex;">Report Issue Page</div>
+      <h1>Tell us what's wrong, and where.</h1>
+      <p style="max-width:52ch; margin:0 auto;">Structured reports get resolved faster. Fill in what you can — a photo and location help the most.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px;">
+    <div class="container">
+      <form class="form-card" id="report-form" novalidate>
+
+
+        <div id="duplicate-warning" class="duplicate-warning">
+          ⚠️ A similar issue may already exist in this area. <a id="dup-link" href="#" style="text-decoration:underline;">View it</a> before submitting a new one.
+        </div>
+
+        <div class="field">
+          <label for="title">Issue title</label>
+          <input type="text" id="title" name="title" placeholder="e.g. Broken streetlight near bus stop" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="" disabled selected>Select a category</option>
+              <option value="roads">Roads &amp; Potholes</option>
+              <option value="garbage">Garbage &amp; Waste</option>
+              <option value="electricity">Electricity</option>
+              <option value="water">Water Leakage</option>
+              <option value="safety">Public Safety</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="area">Area or address</label>
+            <input type="text" id="area" name="area" placeholder="e.g. FC Road, Pune" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" maxlength="400" placeholder="Describe the problem — what you saw, how long it's been there, and why it matters." required></textarea>
+          <div class="char-count"><span id="char-count">0</span>/400</div>
+        </div>
+
+        <div class="field">
+          <label>Severity</label>
+          <div class="severity-picker" id="severity-picker">
+            <label class="severity-opt sel-low"><input type="radio" name="severity" value="Low"> Low</label>
+            <label class="severity-opt sel-medium"><input type="radio" name="severity" value="Medium"> Medium</label>
+            <label class="severity-opt sel-high"><input type="radio" name="severity" value="High"> High</label>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="date">Date spotted</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="contact">Contact name <span style="font-weight:400; color:var(--ink-faint);">(optional)</span></label>
+            <input type="text" id="contact" name="contact" placeholder="Your name">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="photo">Upload photo</label>
+          <div class="upload-zone" id="upload-zone">
+            <input type="file" id="photo" accept="image/*" style="display:none;">
+            📷 Click to add a photo, or drag one here
+          </div>
+          <div class="upload-preview" id="upload-preview"></div>
+          <div class="hint">A clear photo helps admins verify and prioritise your report.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Submit Report</button>
+      </form>
+
+      <div class="gate-notice" id="gate-notice" style="display:none;">
+        <div style="font-size:2.2rem; margin-bottom:12px;">🔒</div>
+        <h3>Sign in to report an issue</h3>
+        <p>Reports are tied to your account so you can track their status and get notified when they're resolved.</p>
+        <div style="display:flex; gap:10px; justify-content:center; margin-top:16px;">
+          <a href="login.html?redirect=report.html" class="btn btn-ghost">Log In</a>
+          <a href="signup.html" class="btn btn-primary">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-overlay" id="success-modal">
+  <div class="modal">
+    <div class="icon-circle">✓</div>
+    <h3>Report submitted</h3>
+    <p>Your issue is now live on the Explore page. You can track its status any time from My Reports.</p>
+    <div style="display:flex; gap:10px; margin-top:18px;">
+      <a href="my-reports.html" class="btn btn-ghost" style="flex:1; justify-content:center;">My Reports</a>
+      <a href="explore.html" class="btn btn-primary" style="flex:1; justify-content:center;">Explore Issues</a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> FixMyArea.</span>
+    <a href="contact.html">Need help? Contact us</a>
+  </div>
+</footer>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/api-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up — FixMyArea</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="home.html" class="brand"><span class="brand-mark">FX</span> FixMyArea</a>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="explore.html">Explore Issues</a>
+      <a href="report.html">Report Issue</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="auth-page">
+    <div class="auth-card">
+      <div class="form-card" style="max-width:100%;">
+        <div class="text-center" style="margin-bottom:22px;">
+          <span class="brand-mark" style="display:inline-flex; margin-bottom:12px;">FX</span>
+          <h1 style="font-size:1.5rem;">Create your account</h1>
+          <p class="hint">Report issues, track updates, and get notified when they're resolved.</p>
+        </div>
+
+        <div class="auth-error" id="auth-error"></div>
+
+        <form id="signup-form">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" required placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" required minlength="6" placeholder="At least 6 characters">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="signup-btn">Sign Up</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> FixMyArea.</span>
+    <a href="home.html">← Back home</a>
+  </div>
+</footer>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/api-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.getElementById('signup-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errorBox = document.getElementById('auth-error');
+  const btn = document.getElementById('signup-btn');
+  errorBox.classList.remove('show');
+  btn.disabled = true;
+  btn.textContent = 'Creating account…';
+
+  try{
+    const { session } = await DB.signUp(
+      document.getElementById('email').value.trim(),
+      document.getElementById('password').value,
+      document.getElementById('name').value.trim()
+    );
+    if(session){
+      showToast('Account created — welcome!');
+      location.href = 'home.html';
+    } else {
+      // "Confirm email" is enabled on this Supabase project
+      errorBox.textContent = 'Account created! Check your email to confirm before logging in.';
+      errorBox.style.color = 'var(--teal-deep)';
+      errorBox.style.borderColor = 'var(--teal)';
+      errorBox.classList.add('show');
+      btn.textContent = 'Sign Up';
+      btn.disabled = false;
+    }
+  } catch(err){
+    errorBox.textContent = err.message || 'Could not create account.';
+    errorBox.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Sign Up';
+  }
+});
+</script>
+</body>
+</html>

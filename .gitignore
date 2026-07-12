@@ -1,0 +1,13 @@
+# Dependencies
+backend/node_modules/
+
+# Environment secrets — never commit this
+backend/.env
+
+# Uploaded photos (user-generated, shouldn't live in git)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS/editor junk
+.DS_Store
+Thumbs.db

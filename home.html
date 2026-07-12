@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FixMyArea — Report & Track Local Civic Issues</title>
+<meta name="description" content="FixMyArea helps citizens report, track, and resolve local civic issues like potholes, garbage, streetlights, and water leakage — with full public transparency.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="home.html" class="brand"><span class="brand-mark">FX</span> FixMyArea</a>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="explore.html">Explore Issues</a>
+      <a href="report.html">Report Issue</a>
+      <a href="my-reports.html">My Reports</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <div class="notif-wrap">
+        <button class="notif-toggle" aria-label="Notifications">
+          🔔
+          <span class="notif-dot" style="display:none;"></span>
+        </button>
+        <div class="notif-panel">
+          <div class="notif-panel-head">
+            <span>Notifications</span>
+            <button class="notif-clear">Mark all read</button>
+          </div>
+          <div class="notif-list"></div>
+        </div>
+      </div>
+      <div class="auth-wrap"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        
+        <h1>See a problem on your street? Put it on the record.</h1>
+        <p class="hero-sub">FixMyArea turns scattered complaints into structured, trackable public reports — so potholes, garbage, and broken streetlights don't just get noticed, they get fixed.</p>
+        <div class="hero-cta">
+          <a href="report.html" class="btn btn-primary">Report an Issue</a>
+          <a href="explore.html" class="btn btn-ghost">Explore Issues</a>
+        </div>
+      </div>
+
+      <div class="led-board" aria-label="Live issue tracker board">
+        <div class="led-board-head">
+          <span class="led-title">FixMyArea · Live Board</span>
+          
+        </div>
+        <div class="led-rows" id="led-rows">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" style="font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight :600;font-size:14.72px;text-transform:none ;color:white">Where problems live</div>
+          <h2>Report issues by category</h2>
+        </div>
+      </div>
+      <div class="category-grid" id="category-grid"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" style="background:var(--bg-sunken)">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" style="font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight :600;font-size:14.72px;text-transform:none ;color:white">How it works</div>
+          <h2>From sighting to resolution in three steps</h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01 · Report</span>
+          <h3>Submit a structured report</h3>
+          <p>Add a title, category, location, severity, and a photo — it takes under a minute and goes straight onto the public board.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02 · Verify</span>
+          <h3>The community weighs in</h3>
+          <p>Neighbours upvote real problems and add comments, giving authorities a clear signal of what's urgent.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03 · Resolve</span>
+          <h3>Track it to closure</h3>
+          <p>Follow status changes from Reported to In Progress to Resolved — no more complaints vanishing into a void.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FEATURED URGENT -->
+  <section class="section" style="background:var(--bg-sunken)">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" style="font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight :600;font-size:14.72px;text-transform:none ;color:white">Needs attention</div>
+          <h2>Featured urgent issues</h2>
+        </div>
+        <a href="explore.html" class="btn btn-ghost btn-sm">View all issues →</a>
+      </div>
+      <div class="issue-grid" id="featured-issues"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="home.html" class="brand"><span class="brand-mark">FX</span> FixMyArea</a>
+        <p style="margin-top:14px; max-width:32ch;">A public tracker for the everyday problems that don't make headlines — built for transparency, one report at a time.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <a href="explore.html">Explore Issues</a>
+        <a href="report.html">Report an Issue</a>
+        <a href="my-reports.html">My Reports</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:hello@fixmyarea.org">hello@fixmyarea.org</a>
+        <a href="mailto:chetandevkar.engg@gmail.com">chetandevkar.engg@gmail.com</a>
+        <a href="contact.html">Feedback &amp; bug reports</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> FixMyArea.</span>
+      <span>Chetan Devkar</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/api-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const issues = await DB.getIssues();
+
+  // LED board stats
+  const total = issues.length;
+  const resolved = issues.filter(i => i.status === 'Resolved').length;
+  const areas = new Set(issues.map(i => i.area)).size;
+  const urgent = issues.filter(i => i.severity === 'High' && i.status !== 'Resolved').length;
+  document.getElementById('led-rows').innerHTML = `
+    <div class="led-row"><span class="led-label">TOTAL REPORTED</span><span class="led-value">${String(total).padStart(3,'0')}</span></div>
+    <div class="led-row"><span class="led-label">RESOLVED</span><span class="led-value">${String(resolved).padStart(3,'0')}</span></div>
+    <!-- <div class="led-row"><span class="led-label">ACTIVE AREAS</span><span class="led-value">${String(areas).padStart(3,'0')}</span></div> -->
+    <!-- <div class="led-row"><span class="led-label">URGENT NOW</span><span class="led-value">${String(urgent).padStart(3,'0')}</span></div> -->
+  `;
+
+  // Category grid with live counts
+  document.getElementById('category-grid').innerHTML = CATEGORIES.map(c => {
+    const count = issues.filter(i => i.category === c.id).length;
+    return `<a class="category-sign" href="explore.html?category=${c.id}">
+      <!-- <div class="icon">${c.icon}</div> -->
+      <div class="label">${c.label}</div>
+      <div class="count">${count} open reports</div>
+    </a>`;
+  }).join('');
+
+  
+  // Featured urgent (top 3 by upvotes among High severity, unresolved)
+  const featured = issues
+    .filter(i => i.severity === 'High' && i.status !== 'Resolved')
+    .sort((a,b) => new Date(b.created_at) - new Date(a.created_at))
+    .slice(0,6);
+
+  document.getElementById('featured-issues').innerHTML = featured.map(i => `
+    <a class="issue-card" href="issue-details.html?id=${i.id || i._id || ""}">
+      <div class="issue-thumb">
+        <span class="sev ${severityClass(i.severity)}">${i.severity}</span>
+        ${i.image_url ? `<img src="${i.image_url}" alt="" style="width:100%; height:100%; object-fit:cover;">` : DB.categoryIcon(i.category)}
+      </div>
+      <div class="issue-body">
+        <span class="issue-cat">${DB.categoryLabel(i.category)}</span>
+        <span class="issue-title">${i.title}</span>
+        <p style="margin:0; font-size:.85rem;">${i.area}</p>
+        <div class="issue-meta">
+          <span class="badge ${statusBadgeClass(i.status)}">${i.status}</span>
+          
+        </div>
+      </div>
+    </a>
+  `).join('') || `<div class="empty-state"><div class="glyph">✅</div><p>No urgent issues right now — nice and quiet out there.</p></div>`;
+});
+</script>
+</body>
+</html>

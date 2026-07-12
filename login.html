@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — FixMyArea</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="home.html" class="brand"><span class="brand-mark">FX</span> FixMyArea</a>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="explore.html">Explore Issues</a>
+      <a href="report.html">Report Issue</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="auth-page">
+    <div class="auth-card">
+      <div class="form-card" style="max-width:100%;">
+        <div class="text-center" style="margin-bottom:22px;">
+          <span class="brand-mark" style="display:inline-flex; margin-bottom:12px;">FX</span>
+          <h1 style="font-size:1.5rem;">Welcome back</h1>
+          <p class="hint">Log in to report issues, upvote, and get resolution updates.</p>
+        </div>
+
+        <div class="auth-error" id="auth-error"></div>
+
+        <form id="login-form">
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="login-btn">Log In</button>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a href="signup.html">Sign up</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> FixMyArea.</span>
+    <a href="home.html">← Back home</a>
+  </div>
+</footer>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/api-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errorBox = document.getElementById('auth-error');
+  const btn = document.getElementById('login-btn');
+  errorBox.classList.remove('show');
+  btn.disabled = true;
+  btn.textContent = 'Logging in…';
+
+  try{
+    await DB.signIn(document.getElementById('email').value.trim(), document.getElementById('password').value);
+    const redirect = new URLSearchParams(location.search).get('redirect');
+    location.href = redirect || 'home.html';
+  } catch(err){
+    errorBox.textContent = err.message || 'Could not log in. Check your email and password.';
+    errorBox.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Log In';
+  }
+});
+</script>
+</body>
+</html>

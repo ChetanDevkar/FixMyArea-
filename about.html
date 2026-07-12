@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — FixMyArea</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="home.html" class="brand"><span class="brand-mark">FX</span> FixMyArea</a>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="explore.html">Explore Issues</a>
+      <a href="report.html">Report Issue</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="my-reports.html">My Reports</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <div class="notif-wrap">
+        <button class="notif-toggle" aria-label="Notifications">
+          🔔
+          <span class="notif-dot" style="display:none;"></span>
+        </button>
+        <div class="notif-panel">
+          <div class="notif-panel-head">
+            <span>Notifications</span>
+            <button class="notif-clear">Mark all read</button>
+          </div>
+          <div class="notif-list"></div>
+        </div>
+      </div>
+      <div class="auth-wrap"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-kicker">About Page</div>
+      <h1 style="max-width:20ch;">Civic problems shouldn't disappear into a complaint box.</h1>
+      <p style="max-width:64ch; font-size:1.05rem;">FixMyArea exists because most local issues never get documented properly — and what isn't documented is easy to ignore.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px;">
+    <div class="container two-col">
+      <div>
+        <h2 style="font-size:1.3rem;">Why local civic issues stay unresolved</h2>
+        <p>People notice daily problems — a pothole that's grown for months, a streetlight that's been dark for a week — but rarely know where to report them, how to document them properly, or whether anyone ever looked at their complaint. Traditional systems often lack visibility and feedback, which quietly discourages people from reporting at all.</p>
+        <h2 style="font-size:1.3rem; margin-top:32px;">Why transparent reporting matters</h2>
+        <p>When a report is public, it stops being one person's complaint and becomes shared civic evidence. Neighbours can confirm it, add context, and upvote what matters most — turning scattered noise into a clear, prioritised signal.</p>
+        <h2 style="font-size:1.3rem; margin-top:32px;">Vision of FixMyArea</h2>
+        <p>A future where every reported issue has a visible status, a timeline, and a resolution — and where local authorities can act on structured data instead of chasing down word-of-mouth complaints.</p>
+      </div>
+
+      <aside>
+        <div class="form-card" style="padding:24px; margin-bottom:20px;">
+          <h3 style="font-size:1rem;">Current technology</h3>
+          <div class="chip-list">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">LocalStorage</span>
+          </div>
+        </div>
+        <div class="form-card" style="padding:24px;">
+          <h3 style="font-size:1rem;">Future roadmap</h3>
+          <ul class="roadmap-list">
+            <li><span class="tag">V2</span> Map-based reporting with geolocation</li>
+            <li><span class="tag">V2</span> Real authentication &amp; admin panel</li>
+            <li><span class="tag">V3</span> Real-time updates &amp; email alerts</li>
+            <li><span class="tag">V3</span> AI-assisted category suggestions</li>
+            <li><span class="tag">V3</span> Marathi, Hindi &amp; English support</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span>© <span data-year></span> FixMyArea.</span>
+    <a href="contact.html">Have feedback? Get in touch</a>
+  </div>
+</footer>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/api-client.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
