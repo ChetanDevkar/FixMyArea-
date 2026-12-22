@@ -116,7 +116,7 @@ Run these from the `backend/` folder:
 | `node clear.js` | Clear the data |
 | `node list-issues.js` | List the issues in the database |
 | `node make-admin.js` | Give a user admin rights |
-| `node fix-image-urls.js` | Repair stored photo URLs click to this shit |
+| `node fix-image-urls.js` | Repair stored photo URLs click to this|
 
 ## Security
 
