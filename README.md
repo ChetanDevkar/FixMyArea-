@@ -62,7 +62,7 @@ A civic-tech web app for reporting, tracking and resolving local neighborhood is
 <!-- Add screenshots to assets/ and uncomment:
 ![Home](assets/screenshot-home.png)
 ![Explore](assets/screenshot-explore.png)
-![Dashboard](assets/screenshot-dashboard.png)
+![Dashboard](assets/screenshot-dashboard.png )
 -->
 
 _Screenshots coming soon._
