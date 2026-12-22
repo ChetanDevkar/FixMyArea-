@@ -98,7 +98,7 @@ The frontend calls the API with relative paths on the same origin, so no CORS se
 cd backend
 npm install
 cp .env.example .env     # then open .env and fill in your MongoDB connection string and secrets
-npm run seed             # optional: adds sample data
+npm run seed             # optional: add sample data
 npm start
 ```
 
