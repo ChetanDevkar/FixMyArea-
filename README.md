@@ -63,7 +63,7 @@ A civic-tech web app for reporting, tracking and resolving local neighborhood is
 ![Home](assets/screenshot-home.png)
 ![Explore](assets/screenshot-explore.png)
 ![Dashboard](assets/screenshot-dashboard.png )
--->
+ -->
 
 _Screenshots coming soon._
 
@@ -116,7 +116,7 @@ Run these from the `backend/` folder:
 | `node clear.js` | Clear the data |
 | `node list-issues.js` | List the issues in the database |
 | `node make-admin.js` | Give a user admin rights |
-| `node fix-image-urls.js` | Repair stored photo URLs |
+| `node fix-image-urls.js` | Repair stored photo URLs click to|
 
 ## Security
 
